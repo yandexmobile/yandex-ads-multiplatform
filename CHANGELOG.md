@@ -1,7 +1,17 @@
 # Change Log
 
+## Version 8.7.0
 
+#### Changed
 
+* The KMP plugin and the Android Yandex Mobile Ads SDK are now published to the `https://ads.maven.yandex.net/` Maven repository; add it to your `settings.gradle.kts` as shown in the README
+* The iOS SDK can now be added via Swift Package Manager; CocoaPods remains supported
+* BigoADS and zMaticoo adapters are not yet available via Swift Package Manager; integrate them with CocoaPods
+
+#### Updated
+
+* Yandex Mobile Ads Android SDK version 8.7.0
+* Yandex Mobile Ads iOS version 8.7.0
 
 ## Version 8.6.0
 

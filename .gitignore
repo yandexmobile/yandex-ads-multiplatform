@@ -24,3 +24,6 @@ Pods/
 
 # Claude Code
 .claude
+
+**/.build/
+**/Package.resolved
