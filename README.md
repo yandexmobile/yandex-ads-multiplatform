@@ -14,6 +14,25 @@ EULA is available at the [EULA website][LICENSE].
 
 ### 1. Add the Gradle dependency
 
+Starting with version 8.7.0, the KMP plugin and the Android Yandex Mobile Ads SDK are
+published to the Yandex Mobile Ads Maven repository. Add it in your `settings.gradle.kts`:
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://ads.maven.yandex.net/")
+            content {
+                includeGroup("com.yandex.android")
+                includeGroupAndSubgroups("com.yandex.ads")
+            }
+        }
+    }
+}
+```
+
 In your shared module's `build.gradle.kts`:
 
 ```kotlin
@@ -24,7 +43,16 @@ commonMain.dependencies {
 
 ### 2. Configure iOS dependencies
 
-Add the `YandexMobileAds` pod to your `iosApp/Podfile`:
+Choose CocoaPods or Swift Package Manager to add the native iOS SDK. In either
+case, use the native SDK version required by the KMP library.
+
+Existing CocoaPods integrations remain supported when updating the KMP library;
+switching to SPM is optional.
+
+#### CocoaPods
+
+Add `YandexMobileAds` to your app's `iosApp/Podfile` (replace `iosApp` with your
+Xcode app target name):
 
 ```ruby
 source 'https://cdn.cocoapods.org/'
@@ -37,11 +65,38 @@ target 'iosApp' do
 end
 ```
 
-Then install pods:
+Install the pods and open the app's `.xcworkspace` in Xcode:
 
 ```shell
-cd iosApp && pod install
+cd iosApp
+pod install --repo-update
+open iosApp.xcworkspace
 ```
+
+#### Swift Package Manager
+
+In Xcode, use **File > Add Package Dependencies**:
+
+| Package URL | Product to add to your iOS app target |
+| --- | --- |
+| `https://github.com/yandexmobile/yandex-ads-sdk-ios` | `YandexMobileAds` |
+| `https://github.com/yandexmobile/yandex-ads-sdk-mediation-ios` (optional) | `YandexMobileAdsMediation` for all available adapters |
+
+Use versions compatible with the KMP library. For individual adapters, select
+products in your local `Package.swift` target instead of `YandexMobileAdsMediation`:
+
+```swift
+.product(name: "GoogleYandexMobileAdsAdapters", package: "yandex-ads-sdk-mediation-ios"),
+.product(name: "AppLovinYandexMobileAdsAdapters", package: "yandex-ads-sdk-mediation-ios"),
+```
+
+See the sample's [Package.swift](iosApp/AdsDependencies/Package.swift) for a complete
+local package. Link its library product to your iOS app target.
+
+Keep the Kotlin framework static (`isStatic = true`).
+
+Add `$(inherited) -ObjC` to **Other Linker Flags**. When migrating from CocoaPods,
+remove overlapping SDK and adapter pods, including AppMetrica.
 
 ### 3. Initialize the SDK
 
@@ -171,10 +226,14 @@ This project is a working sample demonstrating all ad formats. To run it:
 
 **iOS:**
 ```shell
-cd iosApp && pod install && open iosApp.xcworkspace
+open iosApp/iosApp.xcodeproj
 ```
 
-Then build and run from Xcode (⌘R).
+Xcode resolves the SDK and mediation packages automatically. Then build and run (⌘R).
+BigoADS and zMaticoo are not included in the iOS sample until their SPM packages are available.
+
+The iOS sample uses Google’s test `GADApplicationIdentifier` in `Info.plist`.
+Replace it with your own AdMob app ID for your application.
 
 [DOCUMENTATION]: https://yandex.com/dev/mobile-ads/doc/intro/about.html
 [LICENSE]: https://yandex.com/legal/mobileads_sdk_agreement/
