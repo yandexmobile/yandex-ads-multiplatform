@@ -6,8 +6,8 @@ let package = Package(
     platforms: [.iOS("15.0")],
     products: [.library(name: "AdsDependencies", targets: ["AdsDependencies"])],
     dependencies: [
-        .package(url: "https://github.com/yandexmobile/yandex-ads-sdk-ios", exact: "8.7.0"),
-        .package(url: "https://github.com/yandexmobile/yandex-ads-sdk-mediation-ios", exact: "8.7.0"),
+        .package(url: "https://github.com/yandexmobile/yandex-ads-sdk-ios", exact: "8.8.1"),
+        .package(url: "https://github.com/yandexmobile/yandex-ads-sdk-mediation-ios", exact: "8.8.1"),
     ],
     targets: [
         .target(

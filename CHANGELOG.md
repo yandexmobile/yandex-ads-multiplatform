@@ -1,5 +1,16 @@
 # Change Log
 
+## Version 8.8.0
+
+#### Added
+
+* Added controls for the initial mute and volume settings of native video ads.
+
+#### Updated
+
+* Yandex Mobile Ads Android SDK version 8.8.0
+* Yandex Mobile Ads iOS version 8.8.0
+
 ## Version 8.7.0
 
 #### Changed
